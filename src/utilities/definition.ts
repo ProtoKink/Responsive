@@ -18,6 +18,22 @@ export const CMD_CHANGELOG = 'changelog';
 export const CMD_VERSION = 'version';
 export const CMD_DEBUG_DATA = 'debug-data';
 
+export enum HookPriority {
+	Observe = 0,
+	AddBehavior = 1,
+	ModifyBehavior = 5,
+	OverrideBehavior = 10,
+	Top = 100
+}
+
+export enum ModuleCategory {
+	Core = -1,
+	Global = 0,
+	Responses = 1,
+	Profiles = 2,
+	CharTalk = 3
+}
+
 declare module 'bc-deeplib/deeplib' {
 	interface ModulesList { 
 		GlobalModule: GlobalModule;

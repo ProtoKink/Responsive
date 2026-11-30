@@ -1,6 +1,6 @@
 import { BaseModule, sdk } from 'bc-deeplib/deeplib';
 import { isSimpleChat } from '../utilities/chat_messages';
-import { HookPriority, ModuleCategory } from '../utilities/sdk';
+import { HookPriority, ModuleCategory } from '../utilities/definition';
 import { modStorage } from '../utilities/data';
 
 /**

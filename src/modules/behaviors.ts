@@ -3,7 +3,7 @@ import { areBehaviorsEnabled } from '../utilities/handlers';
 import { modStorage } from '../utilities/data';
 import { Behavior, BehaviorsSettingsModel, Reaction, Trigger, MessageData, TriggerType, TriggerOrgasmType, BehaviorInput, TriggerInput, ReactionInput, SpeechType, TriggerButton, applyBehaviorDefaults, applyTriggerDefaults, applyReactionDefaults } from '../models/behaviors';
 import { GuiBehaviors } from '../screens/behaviors';
-import { HookPriority, ModuleCategory } from '../utilities/sdk';
+import { HookPriority, ModuleCategory } from '../utilities/definition';
 import { collectTriggers, hasTriggerRank, triggerRank } from '../utilities/triggers';
 import { processReactions } from '../utilities/reactions';
 import { DebugStorage } from '../utilities/debugStorage';
