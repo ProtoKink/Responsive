@@ -77,6 +77,15 @@
         height: unset;
         position: relative !important;
 
+        .button-label {
+          display: block;
+          position: static;
+          transform: none;
+          width: 100%;
+          max-width: 100%;
+          max-height: none;
+        }
+
         &:hover {
           background-color: $hover-fill;
         }

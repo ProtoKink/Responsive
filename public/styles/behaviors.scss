@@ -159,6 +159,17 @@
         flex-direction: column;
         gap: min(0.5dvh, 0.25dvw);
 
+        .checkbox-pair {
+          width: 100%;
+
+          .checkbox {
+            width: min(5dvh, 2.5dvw);
+            min-width: min(5dvh, 2.5dvw);
+            height: min(5dvh, 2.5dvw);
+            min-height: min(5dvh, 2.5dvw);
+          }
+        }
+
         & * {
           pointer-events: none;
         }
