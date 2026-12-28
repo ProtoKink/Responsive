@@ -1,0 +1,159 @@
+# Behaviors
+behaviors.title = - Поведінки -
+
+# Search
+behaviors.search.placeholder = Шукати...
+
+# Tabs
+behaviors.tab.behaviors = Поведінки
+behaviors.tab.triggers = Тригери
+behaviors.tab.reactions = Реакції
+behaviors.tab.debugger = Налагоджувач
+
+# Buttons
+behaviors.button.add_behavior = Додати поведінку
+behaviors.button.add_trigger = Додати тригер
+behaviors.button.add_reaction = Додати реакцію
+behaviors.button.add_content = Додати вміст
+behaviors.button.add_trigger_to_behavior = Додати тригер до поведінки
+behaviors.button.add_reaction_to_behavior = Додати реакцію до поведінки
+behaviors.button.select_activity = Вибрати дію
+behaviors.button.select_body_part = Вибрати частину тіла
+behaviors.button.select_activities = Вибрати дії
+behaviors.button.select_body_parts = Вибрати частини тіла
+behaviors.button.select_animation = Вибрати анімацію
+behaviors.button.add_constraint = Додати обмеження
+behaviors.button.remove_constraint = Вилучити обмеження
+
+# Text
+behaviors.text.select_item_to_edit = Виберіть елемент зі списку для редагування
+behaviors.text.edit_mode = Натисніть для редагування
+behaviors.text.delete_mode = Натисніть для видалення
+behaviors.text.toggle_delete_mode = Натисніть для переключення режиму видалення
+behaviors.text.empty_content = Пусто
+behaviors.text.new_behavior = Нова поведінка
+behaviors.text.new_trigger = Новий тригер
+behaviors.text.new_reaction = Нова реакція
+behaviors.text.triggers_reactions_count = $triggers тригерів, $reactions реакцій
+behaviors.text.has_constraints = Має обмеження
+behaviors.text.no_triggers_available = Немає доступних тригерів. Створіть тригер спочатку.
+behaviors.text.no_reactions_available = Немає доступних реакцій. Створіть реакцію спочатку.
+behaviors.text.do_not_show_this_again_until_leaving_this_screen = Не показувати це знову доки ви не вийдете з цього екрану
+behaviors.text.no_constraints = Немає доданих обмежень
+behaviors.text.select_constraint_type = Виберіть тип обмеження
+behaviors.text.button_trigger_hint = Додає кнопку до меню поведінок в чаті. Натиснення на неї запускає поведінки, які використовують цей тригер.
+
+# Debugger
+behaviors.debugger.title = Історія виконання
+behaviors.debugger.clear_history = Очистити історію
+behaviors.debugger.no_executions = No behavior executions recorded yet
+behaviors.debugger.behavior = Behavior
+behaviors.debugger.trigger = Trigger
+behaviors.debugger.reactions = Reactions
+behaviors.debugger.timestamp = Time
+behaviors.debugger.message_data = Message Data
+behaviors.debugger.source_member = Source Member
+behaviors.debugger.target_member = Target Member
+behaviors.debugger.message_content = Message Content
+behaviors.debugger.unknown_behavior = Unknown Behavior ($id)
+behaviors.debugger.unknown_trigger = Unknown Trigger ($id)
+behaviors.debugger.unknown_reaction = Unknown Reaction ($id)
+behaviors.debugger.trigger_label = $name ($type)
+behaviors.debugger.trigger_type = Trigger Type
+behaviors.debugger.activity_name = Activity
+behaviors.debugger.group_name = Body Part
+behaviors.debugger.local_storage_note = (stored locally)
+behaviors.debugger.entry_count = $count entries
+
+# Fields
+behaviors.field.name = Name
+behaviors.field.enabled = Enabled
+behaviors.field.type = Type
+behaviors.field.reaction_mode = Reaction Mode
+behaviors.field.cooldown = Cooldown (seconds)
+behaviors.field.content = Content
+behaviors.field.speech_type = Speech Type
+behaviors.field.match_mode = Match Mode
+behaviors.field.activity_names = Activity Names
+behaviors.field.group_names = Group Names
+behaviors.field.orgasm_type = Orgasm Type
+behaviors.field.room_presence_event = Room Presence Event
+behaviors.field.arousal_limit = Arousal Limit
+behaviors.field.button_label = Button Label
+behaviors.field.animation = Animation
+behaviors.field.animation_interrupt = Interrupt Active Animation
+behaviors.field.animation_priority = Animation Priority
+behaviors.field.constraint_mode = Constraint Mode
+behaviors.field.constraint_source = Source Constraint
+behaviors.field.constraint_target = Target Constraint
+behaviors.field.constraint_member_number = Member Number
+behaviors.field.constraint_arousalMin = Arousal Minimum
+behaviors.field.constraint_arousalMax = Arousal Maximum
+behaviors.field.constraint_restrained = Restrained
+behaviors.field.constraint_gagged = Gagged
+behaviors.field.constraint_blinded = Blinded
+behaviors.field.constraint_deafened = Deafened
+behaviors.field.constraint_in_room_with_members = In Room With Members
+behaviors.field.constraint_in_room_named = In Room Named
+
+# Sections
+behaviors.section.triggers = Triggers
+behaviors.section.reactions = Reactions
+behaviors.section.constraints = Constraints
+
+# Entities
+behaviors.entity.source = Source
+behaviors.entity.target = Target
+behaviors.entity.player = Player
+behaviors.entity.room = Room
+
+# Trigger Types
+behaviors.trigger_type.speech = Speech
+behaviors.trigger_type.emote = Emote
+behaviors.trigger_type.action = Action
+behaviors.trigger_type.activity = Activity
+behaviors.trigger_type.orgasm = Orgasm
+behaviors.trigger_type.roomPresence = Room Presence
+behaviors.trigger_type.arousal = Arousal
+behaviors.trigger_type.button = Button
+
+# Reaction Types
+behaviors.reaction_type.speech = Speech
+behaviors.reaction_type.emote = Emote
+behaviors.reaction_type.action = Action
+behaviors.reaction_type.activity = Activity
+behaviors.reaction_type.animation = Animation
+
+# Options
+
+behaviors.option.any = Будь-який
+behaviors.option.all = All
+behaviors.option.random = Random
+behaviors.option.normal = Normal
+behaviors.option.whisper = Whisper
+behaviors.option.startsWith = Starts With
+behaviors.option.contains = Contains
+behaviors.option.endsWith = Ends With
+behaviors.option.exact = Exact
+behaviors.option.regex = Regex
+behaviors.option.resisted = Resisted
+behaviors.option.ruinedResisted = Ruined (Resisted)
+behaviors.option.ruinedTimeout = Ruined (Timeout)
+behaviors.option.ruinedSurrendered = Ruined (Surrendered)
+behaviors.option.leave = Leave
+behaviors.option.join = Join
+behaviors.option.leashed = Leashed
+behaviors.option.include = Include
+behaviors.option.exclude = Exclude
+behaviors.option.false = False
+behaviors.option.true = True
+
+behaviors.option.speech = Speech
+behaviors.option.emote = Emote
+behaviors.option.action = Action
+behaviors.option.activity = Activity
+behaviors.option.orgasm = Orgasm
+behaviors.option.roomPresence = Room Presence
+behaviors.option.arousal = Arousal
+behaviors.option.animation = Animation
+behaviors.option.button = Button

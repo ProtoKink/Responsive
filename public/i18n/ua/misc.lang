@@ -1,0 +1,7 @@
+# MainMenu
+mainmenu.title = - Responsive v$ModVersion -
+
+mainmenu.button.settings = Налаштування
+mainmenu.button.behaviors = Поведінки
+mainmenu.button.profiles = Профілі
+mainmenu.button.animatronikka = Аніматронікка

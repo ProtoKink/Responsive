@@ -1,0 +1,17 @@
+# Profiles
+profiles.title = - Профілі -
+
+profiles.button.save = Зберегти
+profiles.button.load = Завантажити
+profiles.button.delete = Видалити
+
+profiles.prompt = Будь ласка, введіть назву профілю.
+profiles.text.profile = Профіль $profile
+profiles.text.has_been_saved = Профіль "$profile" був збережений!
+profiles.text.has_been_saved_unnamed = Профіль $profile був збережений!
+profiles.text.needs_to_be_saved = Профіль $profile потрібно спочатку зберегти!
+profiles.text.has_been_loaded = Профіль "$profile" був завантажений!
+profiles.text.has_been_loaded_unnamed = Профіль $profile був завантажений!
+profiles.text.has_been_deleted = Профіль "$profile" був видалений!
+profiles.text.has_been_deleted_unnamed = Профіль $profile був видалений!
+profiles.text.not_saved_or_already_deleted = Профіль $profile не збережений або вже видалений!

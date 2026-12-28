@@ -1,0 +1,35 @@
+# Prompts
+behaviors.prompt.behavior_name = Введіть назву поведінки
+behaviors.prompt.trigger_name = Введіть назву тригера
+behaviors.prompt.reaction_name = Введіть назву реакції
+behaviors.prompt.add_content = Введіть новий вміст
+behaviors.prompt.edit_content = Редагувати вміст
+behaviors.prompt.edit_text_reaction = Введіть відредагований вміст
+behaviors.prompt.enter_text = Введіть текст
+behaviors.prompt.insert_template = Вставити шаблон
+behaviors.prompt.delete_content = Ви впевнені, що хочете видалити цей вміст?
+behaviors.prompt.delete_confirm = Ви впевнені, що хочете видалити $name?
+behaviors.prompt.select_trigger = Виберіть тригер для додавання
+behaviors.prompt.select_reaction = Виберіть реакцію для додавання
+behaviors.prompt.select_item = Виберіть елемент
+behaviors.prompt.select_multiple_items = Виберіть кілька елементів
+behaviors.prompt.search_activities = Шукати дії...
+behaviors.prompt.search_items = Шукати елементи...
+behaviors.prompt.select_all = Вибрати все
+behaviors.prompt.deselect_all = Зняти вибір всього
+behaviors.prompt.select_constraint_type = Виберіть тип обмеження для додавання
+
+behaviors.member_role.friend = Друг
+behaviors.member_role.submissive = Сабмісив
+behaviors.member_role.lover = Друга половинка
+behaviors.member_role.owner = Власник
+behaviors.member_role.same_room = В тій же кімнаті
+behaviors.member_role.player = Ви (Гравець)
+behaviors.member_role.custom = Довільний
+behaviors.name.unknown = Невідомий
+
+behaviors.member_selector.name = Назва
+behaviors.member_selector.number = Номер
+behaviors.member_selector.context = Контекст
+behaviors.member_selector.search_placeholder = Шукати за назвою, номером, або контекстом...
+behaviors.member_selector.custom_input_placeholder = Введіть номер(и) члена(ів), через кому...

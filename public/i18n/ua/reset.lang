@@ -1,0 +1,10 @@
+# Reset
+reset.label.perma_reset_of_mod_data = - Скидання всіх даних Responsive -
+reset.label.warning = - Попередження -
+reset.label.if_u_confirm_perma_reset = Якщо ви підтвердите, всі дані Responsive (включаючи налаштування, відповіді і профілі) будуть скинуті назад!
+reset.label.youll_able_to_use_mod = Ви зможете продовжити використовувати Responsive, але всі ваші налаштування будуть скинуті назад!
+reset.label.action_cannot_be_undone = Ця дія не може бути скасована!
+
+reset.button.confirm = Підтвердити
+reset.button.confirm_countdown = Підтвердити ($seconds)
+reset.button.cancel = Скасувати

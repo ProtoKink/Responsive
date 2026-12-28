@@ -1,0 +1,26 @@
+# Settings
+settings.title = - Налаштування -
+
+settings.setting.responsive_enabled.name = Увімкнути Responsive
+settings.setting.responsive_enabled.desc = Вмикає функції Responsive.
+
+settings.setting.responsesEnabled.name = Увімкнути відповіді
+settings.setting.responsesEnabled.desc = Вмикає відповіді. Коли хтось робить якісь дії на вас, вони активуються. Конфігурується в налаштуваннях відповідей.
+
+settings.setting.chartalk_enabled.name = Увімкнути Character Talk
+settings.setting.chartalk_enabled.desc = Вмикає рух рота при розмові.
+
+settings.setting.interruption_enabled.name = Увімкнути переривання
+settings.setting.interruption_enabled.desc = Надсилає повідомлення з відповіддю до нього. Відбувається коли активується відповідь.
+
+settings.setting.leave_message_enabled.name = Увімкнути повідомлення при покиданні
+settings.setting.leave_message_enabled.desc = Надсилає незакінчене повідомлення, що ви писали коли ви вийшли з кімнати.
+
+settings.setting.doAddMoansOnHighArousal.name = Додати стони при високій збудженості
+settings.setting.doAddMoansOnHighArousal.desc = Якщо увімкнено, додає стони в кінці відповідей.
+
+settings.setting.doPreventMessageIfBcxBlock.name = Запобігати надсиланню повідомлень, якщо правило BCX блокує це
+settings.setting.doPreventMessageIfBcxBlock.desc = Якщо увімкнено, запобігатиме надсиланню повідомлень, якщо певні правила BCX активні.
+
+settings.setting.new_version_message_enabled.name = Увімкнути повідомлення про нову версію
+settings.setting.new_version_message_enabled.desc = Показує повідомлення про нову версію, коли вона виходить.
