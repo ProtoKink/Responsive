@@ -92,7 +92,7 @@ var Responsive = (() => {
   var CMD_DEBUG_DATA = `${cmdKeyword} debug-data`;
   var ModName = `Responsive`;
   var FullModName = `Bondage Club Responsive`;
-  var MOD_VERSION_CAPTION = false ? `${"0.6.6"} - ${"f3f0b0ce"}` : "0.6.6";
+  var MOD_VERSION_CAPTION = false ? `${"0.6.6"} - ${"7a6a1411"}` : "0.6.6";
   var ModRepository = `https://github.com/dDeepLb/BC-Responsive`;
   var DebugMode = false;
 
@@ -842,7 +842,8 @@ var Responsive = (() => {
       }
       return sendAction(templatedResponse.slice(1));
     }
-    chatRoomAutoInterceptMessage(ElementValue("InputChat"), templatedResponse, source);
+    const moan = moanDependingOnActivity(Player, entry?.responses, dict.activityName) ?? "";
+    chatRoomAutoInterceptMessage(ElementValue("InputChat"), templatedResponse + moan, source);
   }
   __name(activityMessage, "activityMessage");
   function sendAction(action) {
@@ -897,10 +898,41 @@ var Responsive = (() => {
     return randomResponse(PlayerStorage().ResponsesModule.extraResponses[moanType]);
   }
   __name(typedMoan, "typedMoan");
+  function baseMoan(arousal) {
+    if (!arousal) return "";
+    let factor = Math.floor(arousal / 20);
+    if (factor < 1) return "";
+    if (factor > 4) return "";
+    const Tkeys = ["low", "low", "light", "medium", "hot", "hot"];
+    let k = Tkeys[factor];
+    return typedMoan(k);
+  }
+  __name(baseMoan, "baseMoan");
   function typedResponse(responses) {
     return randomResponse(responses);
   }
   __name(typedResponse, "typedResponse");
+  function moanDependingOnActivity(C, responses, act) {
+    if (!C?.ArousalSettings) return "";
+    if (!responses) return "";
+    const doAddMoans = PlayerStorage().GlobalModule.doAddMoansOnHighArousal;
+    if (!doAddMoans) return "";
+    if (!act) return "";
+    let actFactor = PreferenceGetActivityFactor(C, act, true);
+    if (!actFactor) return "";
+    let threthold1 = Math.max(10, (4 - actFactor) * 25);
+    let threthold2 = threthold1 + 40;
+    let arousal = C.ArousalSettings.Progress;
+    if (arousal <= threthold1) {
+      return "";
+    } else {
+      if (!baseMoan(arousal)) return "";
+      else {
+        return "\u2665" + baseMoan(arousal) + "\u2665";
+      }
+    }
+  }
+  __name(moanDependingOnActivity, "moanDependingOnActivity");
 
   // src/Utilities/Console.ts
   var STYLES = {
@@ -1144,6 +1176,13 @@ var Responsive = (() => {
         },
         {
           type: "checkbox",
+          label: "settings.setting.doAddMoansOnHighArousal.name",
+          description: "settings.setting.doAddMoansOnHighArousal.desc",
+          setting: /* @__PURE__ */ __name(() => this.settings?.doAddMoansOnHighArousal ?? true, "setting"),
+          setSetting: /* @__PURE__ */ __name((val) => this.settings.doAddMoansOnHighArousal = val, "setSetting")
+        },
+        {
+          type: "checkbox",
           label: "settings.setting.doPreventMessageIfBcxBlock.name",
           description: "settings.setting.doPreventMessageIfBcxBlock.desc",
           setting: /* @__PURE__ */ __name(() => this.settings?.doPreventMessageIfBcxBlock ?? false, "setting"),
@@ -1180,7 +1219,7 @@ var Responsive = (() => {
         CharTalkEnabled: true,
         doShowNewVersionMessage: true,
         doLeaveMessage: true,
-        //doAddMoansOnHighArousal: true,
+        doAddMoansOnHighArousal: true,
         doPreventMessageIfBcxBlock: false,
         doMessageInterruption: true
       };
