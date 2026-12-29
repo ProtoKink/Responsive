@@ -69,7 +69,8 @@ export function activityMessage(dict: ActivityInfo, entry: ResponsesEntryModel |
     return sendAction(templatedResponse.slice(1));
   }
 
-  chatRoomAutoInterceptMessage(ElementValue("InputChat"), templatedResponse, source);
+  const moan = moanDependingOnActivity(Player, entry?.responses, dict.activityName) ?? "";
+  chatRoomAutoInterceptMessage(ElementValue("InputChat"), templatedResponse + moan, source);
 }
 
 export function sendAction(action: string) {
@@ -156,14 +157,15 @@ function typedResponse(responses: string[]) {
   return randomResponse(responses);
 }
 
-/* function moanDependingOnActivity(C: Character, responses: string[] | undefined, act: string | undefined) {
-  if (!C?.ArousalSettings) return;
-  if (!responses) return;
+function moanDependingOnActivity(C: Character, responses: string[] | undefined, act: string | undefined) {
+  if (!C?.ArousalSettings) return "";
+  if (!responses) return "";
 
   const doAddMoans = PlayerStorage().GlobalModule.doAddMoansOnHighArousal;
   if (!doAddMoans) return "";
 
-  let actFactor = C.ArousalSettings.Activity.find((_) => _.Name === act)?.Self;
+  if (!act) return "";
+  let actFactor = PreferenceGetActivityFactor(C, act as ActivityName, true);
   if (!actFactor) return "";
 
   let threthold1 = Math.max(10, (4 - actFactor) * 25);
@@ -178,4 +180,4 @@ function typedResponse(responses: string[]) {
       return "♥" + baseMoan(arousal) + "♥";
     }
   }
-} */
+}
