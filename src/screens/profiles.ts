@@ -33,7 +33,7 @@ export class GuiProfiles extends BaseSubscreen {
 			const isValidId = this.isValidProfileId(profileId);
 			if (!isValidId) continue;
 			const profile = this.settings[profileId] as ProfileEntryModel | undefined;
-			const profileName = profile?.name || getText('profiles.text.profile') + ` ${profileId}`;
+			const profileName = profile?.name || getText('profiles.text.profile', { $profile: profileId });
 
 			const profileElement = ElementCreate({
 				tag: 'div',
@@ -112,7 +112,7 @@ export class GuiProfiles extends BaseSubscreen {
 		});
 
 		const display = name ? `"${name}"` : profileId;
-		ToastManager.success(`${getText('profiles.text.profile')} ${display} ${getText('profiles.text.has_been_saved')}`);
+		ToastManager.success(getText('profiles.text.has_been_saved', { $profile: display }));
 
 		this.updateProfileLabel(profileId);
 		this.updateProfileButtons(profileId);
@@ -120,7 +120,7 @@ export class GuiProfiles extends BaseSubscreen {
 
 	private handleProfilesLoading(profileId: ProfileId): void {
 		if (!this.profileExists(profileId)) {
-			ToastManager.error(`${getText('profiles.text.profile')} ${profileId} ${getText('profiles.text.doesnt_exist')}`);
+			ToastManager.error(getText('profiles.text.needs_to_be_saved', { $profile: profileId }));
 			return;
 		}
 
@@ -134,13 +134,13 @@ export class GuiProfiles extends BaseSubscreen {
 
 		const name = this.settings[profileId].name;
 		const display = name ? `"${name}"` : profileId;
-		ToastManager.success(`${getText('profiles.text.profile')} ${display} ${getText('profiles.text.has_been_loaded')}`);
+		ToastManager.success(getText('profiles.text.has_been_loaded', { $profile: display }));
 
 	}
 
 	private handleProfilesDeleting(profileId: ProfileId): void {
 		if (!this.profileExists(profileId)) {
-			ToastManager.info(`${getText('profiles.text.profile')} ${profileId} ${getText('profiles.text.doesnt_exist')}`);
+			ToastManager.info(getText('profiles.text.not_saved_or_already_deleted', { $profile: profileId }));
 			return;
 		}
 
@@ -152,7 +152,7 @@ export class GuiProfiles extends BaseSubscreen {
 		} as ProfileEntryModel;
 
 		const display = name ? `"${name}"` : profileId;
-		ToastManager.success(`${getText('profiles.text.profile')} ${display} ${getText('profiles.text.has_been_deleted')}`);
+		ToastManager.success(getText('profiles.text.has_been_deleted', { $profile: display }));
 
 		this.updateProfileLabel(profileId);
 		this.updateProfileButtons(profileId);
@@ -172,7 +172,7 @@ export class GuiProfiles extends BaseSubscreen {
 
 	private updateProfileLabel(profileId: ProfileId): void {
 		const name = this.settings[profileId].name;
-		const display = name ? name : `${getText('profiles.text.profile')} ${profileId}`;
+		const display = name ? name : getText('profiles.text.profile', { $profile: profileId });
 		const profileLabel = ElementWrap(`rsp-profile-label-${profileId}`);
 		if (!profileLabel) return;
 		profileLabel.textContent = display;
