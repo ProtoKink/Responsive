@@ -379,7 +379,9 @@ export class GuiBehaviors extends BaseSubscreen {
 					tag: 'span',
 					classList: ['rsp-behaviors-item-info'],
 					children: [
-						`${behavior.triggers.length} ${getText('behaviors.text.triggers')}, ${behavior.reactions.length} ${getText('behaviors.text.reactions')}`
+						getText('behaviors.text.triggers_count', { $count: behavior.triggers.length.toString() }),
+						', ',
+						getText('behaviors.text.reactions_count', { $count: behavior.reactions.length.toString() })
 					]
 				}
 			]
