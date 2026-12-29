@@ -111,8 +111,7 @@ export class GuiProfiles extends BaseSubscreen {
 			},
 		});
 
-		const display = name ? `"${name}"` : profileId;
-		ToastManager.success(getText('profiles.text.has_been_saved', { $profile: display }));
+		ToastManager.success(getText(name ? 'profiles.text.has_been_saved' : 'profiles.text.has_been_saved_unnamed', { $profile: name || profileId }));
 
 		this.updateProfileLabel(profileId);
 		this.updateProfileButtons(profileId);
@@ -133,8 +132,7 @@ export class GuiProfiles extends BaseSubscreen {
 		});
 
 		const name = this.settings[profileId].name;
-		const display = name ? `"${name}"` : profileId;
-		ToastManager.success(getText('profiles.text.has_been_loaded', { $profile: display }));
+		ToastManager.success(getText(name ? 'profiles.text.has_been_loaded' : 'profiles.text.has_been_loaded_unnamed', { $profile: name || profileId }));
 
 	}
 
@@ -151,8 +149,7 @@ export class GuiProfiles extends BaseSubscreen {
 			data: {}
 		} as ProfileEntryModel;
 
-		const display = name ? `"${name}"` : profileId;
-		ToastManager.success(getText('profiles.text.has_been_deleted', { $profile: display }));
+		ToastManager.success(getText(name ? 'profiles.text.has_been_deleted' : 'profiles.text.has_been_deleted_unnamed', { $profile: name || profileId }));
 
 		this.updateProfileLabel(profileId);
 		this.updateProfileButtons(profileId);

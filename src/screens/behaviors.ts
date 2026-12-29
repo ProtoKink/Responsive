@@ -379,9 +379,10 @@ export class GuiBehaviors extends BaseSubscreen {
 					tag: 'span',
 					classList: ['rsp-behaviors-item-info'],
 					children: [
-						getText('behaviors.text.triggers_count', { $count: behavior.triggers.length.toString() }),
-						', ',
-						getText('behaviors.text.reactions_count', { $count: behavior.reactions.length.toString() })
+						getText('behaviors.text.triggers_reactions_count', {
+							$triggers: behavior.triggers.length,
+							$reactions: behavior.reactions.length
+						})
 					]
 				}
 			]
@@ -694,11 +695,14 @@ export class GuiBehaviors extends BaseSubscreen {
 
 		const behaviorLabel = behavior
 			? behavior.name
-			: `${getText('behaviors.debugger.unknown_behavior')} (${entry.behaviorId})`;
+			: getText('behaviors.debugger.unknown_behavior', { $id: entry.behaviorId });
 
 		const triggerLabel = trigger
-			? `${trigger.name} (${getText(`behaviors.trigger_type.${trigger.type}`)})`
-			: `${getText('behaviors.debugger.unknown_trigger')} (${entry.triggerId})`;
+			? getText('behaviors.debugger.trigger_label', {
+				$name: trigger.name,
+				$type: getText(`behaviors.trigger_type.${trigger.type}`)
+			})
+			: getText('behaviors.debugger.unknown_trigger', { $id: entry.triggerId });
 
 		const reactionLabels = entry.reactionIds.length === 0
 			? [getText('behaviors.text.empty_content')]
@@ -706,7 +710,7 @@ export class GuiBehaviors extends BaseSubscreen {
 				const reaction = this.module.getReaction(id);
 				return reaction
 					? reaction.name
-					: `${getText('behaviors.debugger.unknown_reaction')} (${id})`;
+					: getText('behaviors.debugger.unknown_reaction', { $id: id });
 			});
 
 		const header = ElementCreate({
@@ -740,7 +744,7 @@ export class GuiBehaviors extends BaseSubscreen {
 			classList: ['rsp-debugger-entry-body'],
 			children: [
 				this.buildDebuggerField('behaviors.debugger.trigger', triggerLabel, !trigger),
-				this.buildDebuggerField('behaviors.debugger.reactions', reactionLabels.join(', '), reactionLabels.some(label => label.startsWith(getText('behaviors.debugger.unknown_reaction')))),
+				this.buildDebuggerField('behaviors.debugger.reactions', reactionLabels.join(', '), entry.reactionIds.some(id => !this.module.getReaction(id))),
 			]
 		});
 
@@ -2305,7 +2309,7 @@ export class GuiBehaviors extends BaseSubscreen {
 
 		if (!item) return;
 
-		const confirmed = await this.confirmationModal(getText('behaviors.prompt.delete_confirm').replace('{name}', item.name));
+		const confirmed = await this.confirmationModal(getText('behaviors.prompt.delete_confirm', { $name: item.name }));
 		if (!confirmed) return;
 
 		if (type === 'behaviors') {

@@ -75,10 +75,13 @@ profiles.button.delete = 删除
 
 profiles.prompt = 请输入配置文件名称。
 profiles.text.profile = 配置 $profile
-profiles.text.has_been_saved = 配置 $profile 已保存!
+profiles.text.has_been_saved = 配置 "$profile" 已保存!
+profiles.text.has_been_saved_unnamed = 配置 $profile 已保存!
 profiles.text.needs_to_be_saved = 配置 $profile 需要先保存!
-profiles.text.has_been_loaded = 配置 $profile 已加载!
-profiles.text.has_been_deleted = 配置 $profile 已删除!
+profiles.text.has_been_loaded = 配置 "$profile" 已加载!
+profiles.text.has_been_loaded_unnamed = 配置 $profile 已加载!
+profiles.text.has_been_deleted = 配置 "$profile" 已删除!
+profiles.text.has_been_deleted_unnamed = 配置 $profile 已删除!
 profiles.text.not_saved_or_already_deleted = 配置 $profile 未保存或已删除!
 
 # Reset
@@ -89,6 +92,7 @@ reset.label.youll_able_to_use_bcr = 您将能够继续使用Responsive，但您�
 reset.label.action_cannot_be_undone = 这个动作不能撤销!
 
 reset.button.confirm = 确认
+reset.button.confirm_countdown = 确认 ($seconds)
 reset.button.cancel = 取消
 
 reset.setting.reset_for_manual_setting.text = 手动重置:

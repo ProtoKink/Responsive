@@ -6,6 +6,7 @@ reset.label.youll_able_to_use_mod = You will be able to continue using Responsiv
 reset.label.action_cannot_be_undone = This action cannot be undone!
 
 reset.button.confirm = Confirm
+reset.button.confirm_countdown = Confirm ($seconds)
 reset.button.cancel = Cancel
 
 reset.setting.reset_for_manual_setting.text = Do manual reset:

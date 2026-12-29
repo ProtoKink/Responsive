@@ -75,7 +75,7 @@ export class GuiReset extends BaseSubscreen {
 								timer?.();
 							},
 							options: {
-								label: `${getText('reset.button.confirm')} (${timeToConfirm})`,
+								label: getText('reset.button.confirm_countdown', { $seconds: timeToConfirm }),
 							},
 							disabled: true
 						}),
@@ -101,7 +101,7 @@ export class GuiReset extends BaseSubscreen {
 			const buttonLabel = button?.querySelector('.button-label');
 
 			if (buttonLabel) {
-				buttonLabel.textContent = `${getText('reset.button.confirm')} (${timeToConfirm})`;
+				buttonLabel.textContent = getText('reset.button.confirm_countdown', { $seconds: timeToConfirm });
 			}
 
 			if (timeToConfirm <= 0) {

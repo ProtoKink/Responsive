@@ -7,8 +7,11 @@ profiles.button.delete = Delete
 
 profiles.prompt = Please, enter profile name.
 profiles.text.profile = Profile $profile
-profiles.text.has_been_saved = Profile $profile has been saved!
+profiles.text.has_been_saved = Profile "$profile" has been saved!
+profiles.text.has_been_saved_unnamed = Profile $profile has been saved!
 profiles.text.needs_to_be_saved = Profile $profile needs to be saved first!
-profiles.text.has_been_loaded = Profile $profile has been loaded!
-profiles.text.has_been_deleted = Profile $profile has been deleted!
+profiles.text.has_been_loaded = Profile "$profile" has been loaded!
+profiles.text.has_been_loaded_unnamed = Profile $profile has been loaded!
+profiles.text.has_been_deleted = Profile "$profile" has been deleted!
+profiles.text.has_been_deleted_unnamed = Profile $profile has been deleted!
 profiles.text.not_saved_or_already_deleted = Profile $profile is not saved or already deleted!

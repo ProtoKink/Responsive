@@ -768,16 +768,27 @@ export class GuiAnimatronikka extends BaseSubscreen {
 	getKeyframeLabel(keyframe: Keyframe): string {
 		switch (keyframe.type) {
 			case 'expression':
-				return `${getText(`animatronikka.expression.${keyframe.group}`)}: ${keyframe.expression ?? getText('animatronikka.text.none')} (${keyframe.durationMs}ms)`;
+				return getText('animatronikka.text.keyframe_group_label', {
+					$group: getText(`animatronikka.expression.${keyframe.group}`),
+					$value: keyframe.expression ?? getText('animatronikka.text.none'),
+					$duration: keyframe.durationMs
+				});
 			case 'pose':
-				return `${keyframe.poseName || getText('animatronikka.text.none')} (${keyframe.durationMs}ms)`;
+				return getText('animatronikka.text.keyframe_label', {
+					$value: keyframe.poseName || getText('animatronikka.text.none'),
+					$duration: keyframe.durationMs
+				});
 			case 'restraint': {
 				const asset = InventoryGet(Player, keyframe.group as AssetGroupItemName);
 				let assetName = getText('animatronikka.text.none');
 				if (asset) {
 					assetName = asset.Asset.Name;
 				}
-				return `${keyframe.group}: ${assetName} (${keyframe.durationMs}ms)`;
+				return getText('animatronikka.text.keyframe_group_label', {
+					$group: keyframe.group,
+					$value: assetName,
+					$duration: keyframe.durationMs
+				});
 			}
 			case 'appearance': {
 				const asset = AssetGet('Female3DCG', keyframe.group as AssetGroupName, keyframe.asset.name);
@@ -785,7 +796,11 @@ export class GuiAnimatronikka extends BaseSubscreen {
 				if (asset) {
 					assetName = asset.Description ?? keyframe.asset.name;
 				}
-				return `${keyframe.group}: ${assetName} (${keyframe.durationMs}ms)`;
+				return getText('animatronikka.text.keyframe_group_label', {
+					$group: keyframe.group,
+					$value: assetName,
+					$duration: keyframe.durationMs
+				});
 			}
 			default:
 				return assertNever(keyframe);
